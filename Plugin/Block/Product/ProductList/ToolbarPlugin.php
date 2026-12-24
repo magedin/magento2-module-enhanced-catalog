@@ -15,27 +15,42 @@ declare(strict_types=1);
 namespace MagedIn\EnhancedCatalog\Plugin\Block\Product\ProductList;
 
 use Magento\Catalog\Block\Product\ProductList\Toolbar;
-use MagedIn\EnhancedCatalog\Model\Config;
-use MagedIn\EnhancedCatalog\Model\Config\Source\SortOrder;
+use MagedIn\EnhancedCatalog\Service\DefaultDirectionApplier;
 
 /**
- * DocBlock for ToolbarPlugin class.
+ * Applies the configured default sort direction to the product listing toolbar.
  */
 class ToolbarPlugin
 {
-    private Config $config;
+    /**
+     * @var DefaultDirectionApplier
+     */
+    private DefaultDirectionApplier $defaultDirectionApplier;
 
     /**
-     * @param Config $config
+     * @param DefaultDirectionApplier $defaultDirectionApplier
      */
     public function __construct(
-        Config $config
+        DefaultDirectionApplier $defaultDirectionApplier
     ) {
-        $this->config = $config;
+        $this->defaultDirectionApplier = $defaultDirectionApplier;
     }
 
     /**
-     * DocBlock for method.
+     * Respect the direction that the page, the layout or another module gives to the toolbar.
+     *
+     * @param Toolbar $subject
+     * @param mixed $dir
+     *
+     * @return void
+     */
+    public function beforeSetDefaultDirection(Toolbar $subject, $dir): void
+    {
+        $this->defaultDirectionApplier->keepDirection($subject, $dir);
+    }
+
+    /**
+     * Set the configured direction before the toolbar decides the current one.
      *
      * @param Toolbar $subject
      *
@@ -43,9 +58,6 @@ class ToolbarPlugin
      */
     public function beforeGetCurrentDirection(Toolbar $subject): void
     {
-        $defaultDirection = $this->config->getProductListingDefaultSortOrder();
-        if (!empty($defaultDirection) && in_array(strtolower($defaultDirection), SortOrder::SORT_OPTIONS)) {
-            $subject->setDefaultDirection($defaultDirection);
-        }
+        $this->defaultDirectionApplier->apply($subject);
     }
 }

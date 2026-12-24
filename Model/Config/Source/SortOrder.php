@@ -10,10 +10,15 @@
  * @author    MagedIn Support <support@magedin.com>
  */
 
+declare(strict_types=1);
+
 namespace MagedIn\EnhancedCatalog\Model\Config\Source;
 
 use Magento\Framework\Data\OptionSourceInterface;
 
+/**
+ * Sort directions offered in the configuration.
+ */
 class SortOrder implements OptionSourceInterface
 {
     public const SORT_ASC = 'asc';
@@ -30,10 +35,10 @@ class SortOrder implements OptionSourceInterface
         return [
             [
                 'value' => self::SORT_ASC,
-                'label' => __('Oldest to Newest'),
+                'label' => __('Ascending'),
             ], [
                 'value' => self::SORT_DESC,
-                'label' => __('Newest to Oldest'),
+                'label' => __('Descending'),
             ],
         ];
     }

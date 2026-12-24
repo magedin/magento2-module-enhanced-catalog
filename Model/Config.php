@@ -15,12 +15,12 @@ declare(strict_types=1);
 namespace MagedIn\EnhancedCatalog\Model;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
-use Magento\Framework\App\Helper\AbstractHelper;
+use Magento\Store\Model\ScopeInterface;
 
 /**
- * DocBlock for Config class.
+ * Reads the settings of the module.
  */
-class Config extends AbstractHelper
+class Config
 {
     /**
      * @var string
@@ -28,17 +28,31 @@ class Config extends AbstractHelper
     private const XPATH_DEFAULT_SORT_ORDER = 'catalog/frontend/default_sort_order';
 
     /**
-     * DocBlock for method.
+     * @var ScopeConfigInterface
+     */
+    private ScopeConfigInterface $scopeConfig;
+
+    /**
+     * @param ScopeConfigInterface $scopeConfig
+     */
+    public function __construct(
+        ScopeConfigInterface $scopeConfig
+    ) {
+        $this->scopeConfig = $scopeConfig;
+    }
+
+    /**
+     * Get the default sort direction of the product listing, for the current store view unless another scope is given.
      *
      * @param string $scopeType
      * @param int|string|null $scopeCode
      *
-     * @return string
+     * @return string The saved value, or an empty string when there is none.
      */
     public function getProductListingDefaultSortOrder(
-        string $scopeType = ScopeConfigInterface::SCOPE_TYPE_DEFAULT,
+        string $scopeType = ScopeInterface::SCOPE_STORE,
         $scopeCode = null
     ): string {
-        return $this->scopeConfig->getValue(self::XPATH_DEFAULT_SORT_ORDER, $scopeType, $scopeCode);
+        return (string) $this->scopeConfig->getValue(self::XPATH_DEFAULT_SORT_ORDER, $scopeType, $scopeCode);
     }
 }

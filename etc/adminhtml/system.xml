@@ -15,11 +15,11 @@
     <system>
         <section id="catalog">
             <group id="frontend">
-                <field id="default_sort_order" translate="label comment" type="select" sortOrder="6" showInDefault="1"
+                <field id="default_sort_order" translate="label comment" type="select" sortOrder="7" showInDefault="1"
                        showInWebsite="1" showInStore="1" canRestore="1">
                     <frontend_class>magedin-enhanced-catalog-config-field</frontend_class>
-                    <label>Product Listing Default Sort Order</label>
-                    <comment>Defines the default sort order for the product listing page.</comment>
+                    <label>Product Listing Sort Direction</label>
+                    <comment>Used until the shopper chooses one. Search results keep the best matches first.</comment>
                     <source_model>MagedIn\EnhancedCatalog\Model\Config\Source\SortOrder</source_model>
                 </field>
                 <!-- Just Reorder the Fields -->

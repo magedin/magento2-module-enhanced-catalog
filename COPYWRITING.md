@@ -66,6 +66,8 @@ bin/magento setup:di:compile
 bin/magento cache:clean
 ```
 
+In production mode, also run `bin/magento setup:static-content:deploy` before cleaning the cache.
+
 **Before an update:** From 1.0.0, a direction saved for a website or a store view starts to apply. Check them before the update.
 
 ## Limits

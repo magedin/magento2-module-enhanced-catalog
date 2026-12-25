@@ -26,6 +26,8 @@ php bin/magento setup:upgrade
 php bin/magento setup:di:compile
 ```
 
+In production mode, also run `bin/magento setup:static-content:deploy`.
+
 ### Manual installation
 
 Copy the files to `app/code/MagedIn/EnhancedCatalog` and run the same `bin/magento` commands.

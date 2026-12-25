@@ -179,9 +179,10 @@ class DefaultDirectionApplierTest extends TestCase
      */
     private function getDirection(Toolbar $toolbar): string
     {
-        $property = new \ReflectionProperty(Toolbar::class, '_direction');
-        $property->setAccessible(true);
+        $readDirection = function (): string {
+            return $this->_direction;
+        };
 
-        return $property->getValue($toolbar);
+        return $readDirection->call($toolbar);
     }
 }
